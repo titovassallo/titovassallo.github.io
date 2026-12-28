@@ -1,14 +1,17 @@
 /* Tito Vassallo: hoja de estilos única.
-   Paleta: papel #F3F4F1, tinta #14181A, acento #B5400F (sobre oscuro #F08A4B). */
+   Paleta "Horizonte": bruma #F4F7F8, mar profundo #12303F, celeste #2A8FBD, atardecer #E2711D.
+   Para texto se usan los tonos oscuros (celeste #1F6F94); celeste y naranja puros quedan para la marca y las líneas. */
 :root {
-  --papel: #F3F4F1;
-  --tinte: #E9EBE6;
-  --tinta: #14181A;
-  --texto: #3D4447;
-  --suave: #555C60;
-  --linea: #D5D8D3;
-  --acento: #B5400F;
-  --acento-claro: #F08A4B;
+  --papel: #F4F7F8;
+  --tinte: #E6EEF1;
+  --tinta: #12303F;
+  --texto: #34505E;
+  --suave: #4F6672;
+  --linea: #D3DDE2;
+  --acento: #1F6F94;
+  --acento-claro: #F08A3C;
+  --celeste: #2A8FBD;
+  --naranja: #E2711D;
   --margen: clamp(20px, 6vw, 96px);
   --mono: "IBM Plex Mono", ui-monospace, monospace;
 }
@@ -46,10 +49,11 @@ h3 { font-size: 1.375rem; line-height: 1.2; }
   gap: 12px 32px; padding: 20px var(--margen);
 }
 .cabecera { border-bottom: 1px solid var(--linea); }
-.marca { font-weight: 700; font-size: 1.125rem; letter-spacing: 0.04em; text-decoration: none; }
+.marca { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.125rem; letter-spacing: 0.04em; text-decoration: none; }
+.marca svg { width: 30px; height: 30px; flex: none; }
 .cabecera nav { display: flex; flex-wrap: wrap; gap: 4px 28px; font-family: var(--mono); font-size: 0.8125rem; }
 .cabecera nav a { text-decoration: none; padding: 12px 0; border-bottom: 2px solid transparent; }
-.cabecera nav a[aria-current] { border-bottom-color: var(--acento); }
+.cabecera nav a[aria-current] { border-bottom-color: var(--naranja); }
 .pie { border-top: 1px solid var(--linea); font-family: var(--mono); font-size: 0.8125rem; color: var(--suave); padding-block: 28px; }
 
 /* Secciones */
@@ -79,7 +83,7 @@ h3 { font-size: 1.375rem; line-height: 1.2; }
 .columnas-juntas { gap: 24px; }
 .idea { flex: 1 1 280px; display: flex; flex-direction: column; gap: 12px; border-top: 2px solid var(--tinta); padding-top: 20px; }
 .idea p:not(.etiqueta) { color: var(--texto); font-size: 1.0625rem; }
-.idea-acento { border-top-color: var(--acento); }
+.idea-acento { border-top-color: var(--naranja); }
 .proyecto strong { color: var(--tinta); }
 .tarjeta { flex: 1 1 280px; display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #fff; border: 1px solid var(--linea); }
 .tarjeta p:not(.etiqueta) { color: var(--texto); }
@@ -88,7 +92,7 @@ h3 { font-size: 1.375rem; line-height: 1.2; }
 /* Banda oscura del territorio */
 .oscura { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 48px 72px; background: var(--tinta); color: var(--papel); }
 .oscura-texto { flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
-.oscura .etiqueta { color: #A9B0B3; }
+.oscura .etiqueta { color: #9DB7C4; }
 .oscura .acento { color: var(--acento-claro); }
 .oscura .entrada { font-size: 1.125rem; color: var(--linea); max-width: 600px; }
 .latitud { flex: 1 1 300px; max-width: 420px; height: auto; font-family: var(--mono); }
@@ -96,7 +100,7 @@ h3 { font-size: 1.375rem; line-height: 1.2; }
 /* Bitácora */
 .lista { border-top: 2px solid var(--tinta); }
 .vacia { padding-top: 28px; color: var(--texto); }
-.fila { display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 28px 0; border-bottom: 1px solid #C9CCC6; }
+.fila { display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 28px 0; border-bottom: 1px solid #C5D2D9; }
 .fila-meta { flex: 0 0 260px; padding-top: 6px; }
 .fila-texto { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .fila-texto h3 { font-size: 1.5rem; }

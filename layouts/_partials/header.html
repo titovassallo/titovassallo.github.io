@@ -1,6 +1,6 @@
 {{ $inicio := site.Home.RelPermalink }}
 <header class="cabecera">
-  <a class="marca" href="{{ $inicio }}">TITO VASSALLO</a>
+  <a class="marca" href="{{ $inicio }}">{{ partial "marca.html" . }}<span>TITO VASSALLO</span></a>
   <nav aria-label="Principal">
     <a href="{{ $inicio }}#enfoque">Enfoque</a>
     <a href="{{ $inicio }}#territorio">Territorio</a>
