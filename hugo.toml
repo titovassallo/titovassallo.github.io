@@ -9,7 +9,9 @@ disableKinds = ["taxonomy", "term"]
   lema = "La productividad es el sostén del desarrollo sostenible."
   descripcion = "Tito Vassallo, arquitecto funcionalista. Arquitectura productiva, urbanismo y gestión del riesgo desde Piura, Perú."
   # Dejar vacío lo que aún no se quiera mostrar: la fila no aparece en el sitio.
-  correo = ""
+  docencia = "Facultad de Arquitectura y Urbanismo, Universidad Nacional de Piura (UNP)"
+  correo = "gvassalloc@unp.edu.pe"
+  celular = "+51 969 642 321"
   linkedin = ""
 
 [permalinks]

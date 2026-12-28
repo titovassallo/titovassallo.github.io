@@ -129,7 +129,9 @@
     <h2>Arquitecto, docente y director de proyectos</h2>
     <div class="entrada">{{ .Content }}</div>
     <dl class="ficha ficha-ancha">
+      {{ with site.Params.docencia }}<div><dt>Docencia</dt><dd>{{ . }}</dd></div>{{ end }}
       {{ with site.Params.correo }}<div><dt>Correo</dt><dd><a href="mailto:{{ . }}">{{ . }}</a></dd></div>{{ end }}
+      {{ with site.Params.celular }}<div><dt>Celular</dt><dd><a href="tel:{{ replace . " " "" }}">{{ . }}</a></dd></div>{{ end }}
       {{ with site.Params.linkedin }}<div><dt>LinkedIn</dt><dd><a href="{{ . }}">{{ . }}</a></dd></div>{{ end }}
       <div><dt>Para</dt><dd>Charlas, asesorías y colaboración en proyectos</dd></div>
     </dl>
