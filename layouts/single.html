@@ -1,0 +1,14 @@
+{{ define "main" }}
+<article class="seccion articulo">
+  <p class="etiqueta acento">{{ .Params.tipo | default "Artículo" }} · {{ .Date | time.Format ":date_long" }} · {{ .ReadingTime }} min de lectura</p>
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.resumen }}<p class="entrada">{{ . }}</p>{{ end }}
+  <div class="cuerpo">
+    {{ .Content }}
+  </div>
+  <nav class="entre-entradas" aria-label="Entradas">
+    <a href="{{ "bitacora/" | relURL }}">Volver a la bitácora</a>
+    {{ with .NextInSection }}<a href="{{ .RelPermalink }}">Siguiente: {{ .Title }}</a>{{ end }}
+  </nav>
+</article>
+{{ end }}

@@ -1,0 +1,7 @@
+<article class="fila">
+  <p class="etiqueta fila-meta">{{ .Params.tipo | default "Artículo" }} · {{ .Date | time.Format ":date_medium" }}</p>
+  <div class="fila-texto">
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{ with .Params.resumen }}<p>{{ . }}</p>{{ end }}
+  </div>
+</article>

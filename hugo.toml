@@ -1,0 +1,21 @@
+baseURL = "https://titovassallo.github.io/"
+title = "Tito Vassallo"
+locale = "es"
+removePathAccents = true
+defaultContentLanguage = "es"
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  lema = "La productividad es el sostén del desarrollo sostenible."
+  descripcion = "Tito Vassallo, arquitecto funcionalista. Arquitectura productiva, urbanismo y gestión del riesgo desde Piura, Perú."
+  # Dejar vacío lo que aún no se quiera mostrar: la fila no aparece en el sitio.
+  correo = ""
+  linkedin = ""
+
+[permalinks]
+  [permalinks.page]
+    bitacora = "/bitacora/:slug/"
+
+# El editor web puede guardar HTML dentro de las entradas; así se muestra tal cual.
+[markup.goldmark.renderer]
+  unsafe = true

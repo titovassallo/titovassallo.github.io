@@ -1,0 +1,16 @@
+{{ define "main" }}
+<section class="seccion">
+  <div class="encabezado">
+    <p class="etiqueta">{{ len .Pages }} {{ if eq (len .Pages) 1 }}entrada{{ else }}entradas{{ end }}</p>
+    <h1 class="titulo-lista">{{ .Title }}</h1>
+    {{ with .Content }}<div class="entrada">{{ . }}</div>{{ end }}
+  </div>
+  {{ if .Pages }}
+  <div class="lista">
+    {{ range .Pages }}{{ partial "entrada-fila.html" . }}{{ end }}
+  </div>
+  {{ else }}
+  <p class="lista vacia">Las primeras entradas están en preparación.</p>
+  {{ end }}
+</section>
+{{ end }}

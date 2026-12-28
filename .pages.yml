@@ -1,0 +1,78 @@
+# Editor web para Tito (https://app.pagescms.org). Define qué puede editar y con qué campos.
+media:
+  input: static/img
+  output: /img
+
+content:
+  - name: bitacora
+    label: Bitácora
+    type: collection
+    path: content/bitacora
+    exclude: [_index.md]
+    view:
+      fields: [title, tipo, date, draft]
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: date
+        label: Fecha
+        type: date
+      - name: tipo
+        label: Tipo de entrada
+        type: select
+        options:
+          values: [Artículo, Presentación, Aula viva]
+      - name: resumen
+        label: Resumen (una o dos frases)
+        type: text
+      - name: draft
+        label: Borrador (si está marcado, no se publica)
+        type: boolean
+      - name: body
+        label: Texto
+        type: rich-text
+
+  - name: proyectos
+    label: Proyectos
+    type: collection
+    path: content/proyectos
+    exclude: [_index.md]
+    view:
+      fields: [title, lugar, draft]
+    fields:
+      - name: title
+        label: Nombre del proyecto
+        type: string
+        required: true
+      - name: lugar
+        label: Lugar
+        type: string
+      - name: anio
+        label: Año
+        type: string
+      - name: problema
+        label: Problema (qué detiene el desarrollo aquí)
+        type: text
+      - name: productividad
+        label: Productividad (qué permite producir)
+        type: text
+      - name: weight
+        label: Orden (1 aparece primero)
+        type: number
+      - name: draft
+        label: Borrador (si está marcado, no se publica)
+        type: boolean
+
+  - name: sobre
+    label: Sobre Tito (texto de presentación)
+    type: file
+    path: content/_index.md
+    fields:
+      - name: title
+        label: Título del sitio
+        type: string
+      - name: body
+        label: Presentación
+        type: rich-text

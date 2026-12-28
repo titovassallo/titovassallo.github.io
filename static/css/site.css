@@ -1,0 +1,129 @@
+/* Tito Vassallo: hoja de estilos única.
+   Paleta: papel #F3F4F1, tinta #14181A, acento #B5400F (sobre oscuro #F08A4B). */
+:root {
+  --papel: #F3F4F1;
+  --tinte: #E9EBE6;
+  --tinta: #14181A;
+  --texto: #3D4447;
+  --suave: #555C60;
+  --linea: #D5D8D3;
+  --acento: #B5400F;
+  --acento-claro: #F08A4B;
+  --margen: clamp(20px, 6vw, 96px);
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: "Archivo", system-ui, sans-serif;
+  line-height: 1.5;
+}
+a { color: var(--tinta); }
+a:hover { color: var(--acento); }
+h1, h2, h3, p, dl, dd { margin: 0; }
+h1 { font-size: clamp(2.5rem, 6vw, 5.25rem); line-height: 1.02; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.75rem, 3.2vw, 2.75rem); line-height: 1.1; letter-spacing: -0.01em; max-width: 760px; }
+h3 { font-size: 1.375rem; line-height: 1.2; }
+
+.etiqueta {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--suave);
+}
+.acento { color: var(--acento); }
+.entrada { font-size: 1.25rem; color: var(--texto); max-width: 660px; }
+.entrada p + p { margin-top: 0.75em; }
+
+/* Cabecera y pie */
+.cabecera, .pie {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px 32px; padding: 20px var(--margen);
+}
+.cabecera { border-bottom: 1px solid var(--linea); }
+.marca { font-weight: 700; font-size: 1.125rem; letter-spacing: 0.04em; text-decoration: none; }
+.cabecera nav { display: flex; flex-wrap: wrap; gap: 4px 28px; font-family: var(--mono); font-size: 0.8125rem; }
+.cabecera nav a { text-decoration: none; padding: 12px 0; border-bottom: 2px solid transparent; }
+.cabecera nav a[aria-current] { border-bottom-color: var(--acento); }
+.pie { border-top: 1px solid var(--linea); font-family: var(--mono); font-size: 0.8125rem; color: var(--suave); padding-block: 28px; }
+
+/* Secciones */
+.seccion { padding: 88px var(--margen); display: flex; flex-direction: column; gap: 48px; }
+.borde-arriba { border-top: 1px solid var(--linea); }
+.tinte { background: var(--tinte); }
+.encabezado { display: flex; flex-direction: column; gap: 12px; }
+.encabezado > p:not(.etiqueta):not(.entrada) { font-size: 1.0625rem; color: var(--texto); max-width: 680px; }
+
+.portada { flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: 56px 72px; padding-bottom: 96px; }
+.portada-texto { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+.botones { display: flex; flex-wrap: wrap; gap: 12px; }
+.boton {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px;
+  border: 1px solid var(--tinta); text-decoration: none; font-weight: 600; font-size: 0.9375rem;
+}
+.boton-lleno { background: var(--tinta); color: var(--papel); }
+.boton-lleno:hover { background: var(--acento); border-color: var(--acento); color: #fff; }
+
+.ficha { flex: 1 1 300px; font-family: var(--mono); font-size: 0.8125rem; border-top: 2px solid var(--tinta); }
+.ficha > div { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--linea); }
+.ficha dt { flex: 0 0 96px; color: var(--suave); text-transform: uppercase; }
+.ficha dd { overflow-wrap: anywhere; }
+.ficha-ancha { flex: none; max-width: 640px; font-size: 0.875rem; }
+
+.columnas { display: flex; flex-wrap: wrap; gap: 40px 48px; }
+.columnas-juntas { gap: 24px; }
+.idea { flex: 1 1 280px; display: flex; flex-direction: column; gap: 12px; border-top: 2px solid var(--tinta); padding-top: 20px; }
+.idea p:not(.etiqueta) { color: var(--texto); font-size: 1.0625rem; }
+.idea-acento { border-top-color: var(--acento); }
+.proyecto strong { color: var(--tinta); }
+.tarjeta { flex: 1 1 280px; display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #fff; border: 1px solid var(--linea); }
+.tarjeta p:not(.etiqueta) { color: var(--texto); }
+.tarjeta .etiqueta { font-size: 0.75rem; }
+
+/* Banda oscura del territorio */
+.oscura { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 48px 72px; background: var(--tinta); color: var(--papel); }
+.oscura-texto { flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.oscura .etiqueta { color: #A9B0B3; }
+.oscura .acento { color: var(--acento-claro); }
+.oscura .entrada { font-size: 1.125rem; color: var(--linea); max-width: 600px; }
+.latitud { flex: 1 1 300px; max-width: 420px; height: auto; font-family: var(--mono); }
+
+/* Bitácora */
+.lista { border-top: 2px solid var(--tinta); }
+.vacia { padding-top: 28px; color: var(--texto); }
+.fila { display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 28px 0; border-bottom: 1px solid #C9CCC6; }
+.fila-meta { flex: 0 0 260px; padding-top: 6px; }
+.fila-texto { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.fila-texto h3 { font-size: 1.5rem; }
+.fila-texto a { text-decoration: none; }
+.fila-texto p { color: var(--texto); }
+.titulo-lista { font-size: clamp(2.125rem, 4.4vw, 3.75rem); }
+
+/* Sobre y contacto */
+.sobre { flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 48px 72px; }
+.retrato { flex: 0 1 300px; width: 300px; max-width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.sobre-texto { flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+
+/* Entrada de bitácora */
+.articulo { gap: 28px; max-width: calc(760px + 2 * var(--margen)); padding-top: 72px; }
+.articulo h1 { font-size: clamp(2.125rem, 4.4vw, 3.75rem); line-height: 1.05; }
+.cuerpo { border-top: 1px solid var(--linea); padding-top: 28px; font-size: 1.125rem; color: var(--texto); }
+.cuerpo > * + * { margin-top: 1em; }
+.cuerpo h2 { font-size: 1.5rem; color: var(--tinta); margin-top: 1.75em; }
+.cuerpo h3 { color: var(--tinta); margin-top: 1.5em; }
+.cuerpo img { max-width: 100%; height: auto; }
+.cuerpo blockquote {
+  margin: 1.5em 0; padding: 28px 0;
+  border-top: 2px solid var(--tinta); border-bottom: 2px solid var(--tinta);
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem); line-height: 1.2; font-weight: 600; color: var(--tinta);
+}
+.entre-entradas {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px;
+  border-top: 1px solid var(--linea); padding-top: 28px; font-weight: 600;
+}
+.entre-entradas a { text-decoration: none; padding: 12px 0; }

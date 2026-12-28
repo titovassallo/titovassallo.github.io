@@ -1,0 +1,138 @@
+{{ define "main" }}
+<section class="seccion portada" id="inicio">
+  <div class="portada-texto">
+    <p class="etiqueta acento">Arquitectura productiva · Urbanismo · Gestión del riesgo</p>
+    <h1>{{ site.Params.lema }}</h1>
+    <p class="entrada">Tito Vassallo es arquitecto funcionalista. Proyecta y enseña planeamiento urbano para mitigar en la práctica, con productividad, los problemas que detienen el desarrollo sostenible de un territorio.</p>
+    <div class="botones">
+      <a class="boton boton-lleno" href="{{ "bitacora/" | relURL }}">Leer la bitácora</a>
+      <a class="boton" href="#aula-viva">Conocer el aula viva</a>
+    </div>
+  </div>
+  <dl class="ficha">
+    <div><dt>Territorio</dt><dd>Piura, noroeste del Perú</dd></div>
+    <div><dt>Latitud</dt><dd>5° S</dd></div>
+    <div><dt>Escala</dt><dd>Urbanismo como planeamiento</dd></div>
+    <div><dt>Marco</dt><dd>Reducción de desastres y gestión del riesgo</dd></div>
+    <div><dt>Método</dt><dd>Aula viva</dd></div>
+  </dl>
+</section>
+
+<section class="seccion borde-arriba" id="enfoque">
+  <div class="encabezado">
+    <p class="etiqueta">01 / Enfoque</p>
+    <h2>Tres ideas que ordenan cada proyecto</h2>
+  </div>
+  <div class="columnas">
+    <article class="idea">
+      <h3>Productividad</h3>
+      <p>Sin productividad no hay desarrollo que se sostenga. Cada proyecto debe demostrar qué permite producir y para quién.</p>
+    </article>
+    <article class="idea">
+      <h3>Territorio</h3>
+      <p>El punto de partida es un territorio determinado, con sus problemas concretos. Por eso la escala es el urbanismo como planeamiento, antes que el edificio aislado.</p>
+    </article>
+    <article class="idea idea-acento">
+      <h3>Gestión del riesgo</h3>
+      <p>Reducir desastres empieza antes de la emergencia. La gestión del riesgo es el marco de cada proyecto y de cada presentación.</p>
+    </article>
+  </div>
+</section>
+
+<section class="seccion oscura" id="territorio">
+  <div class="oscura-texto">
+    <p class="etiqueta">02 / Territorio</p>
+    <h2>Piura, un territorio que obliga a planificar</h2>
+    <p class="entrada">Noroeste del Perú, a unos 5° de latitud sur. Aquí los efectos climáticos llegan con mayor intensidad y el fenómeno El Niño es recurrente. Planificar con ese dato es la condición para que el desarrollo dure.</p>
+    <p class="etiqueta acento">El Niño de gran impacto en la región: 1982-83 · 1997-98 · 2017</p>
+  </div>
+  <svg class="latitud" role="img" aria-label="Esquema de latitud: la línea ecuatorial en 0 grados y Piura en 5 grados sur" viewBox="0 0 360 204">
+    <line x1="0" y1="40" x2="360" y2="40" stroke="#A9B0B3" stroke-width="1" stroke-dasharray="4 6"/>
+    <text x="0" y="26" fill="#A9B0B3" font-size="15">0° LÍNEA ECUATORIAL</text>
+    <line x1="80" y1="40" x2="80" y2="140" stroke="#A9B0B3" stroke-width="1"/>
+    <line x1="0" y1="140" x2="360" y2="140" stroke="#F08A4B" stroke-width="2"/>
+    <circle cx="80" cy="140" r="6" fill="#F08A4B"/>
+    <text x="0" y="170" fill="#F3F4F1" font-size="15">5° S PIURA</text>
+    <text x="0" y="192" fill="#A9B0B3" font-size="15">COSTA NORTE DEL PERÚ</text>
+  </svg>
+</section>
+
+<section class="seccion" id="aula-viva">
+  <div class="encabezado">
+    <p class="etiqueta">03 / Docencia · En desarrollo con sus alumnos</p>
+    <h2>El aula viva</h2>
+    <p class="entrada">Un nuevo sistema de enseñanza en el que el aula funciona como una oficina de proyectos.</p>
+  </div>
+  <div class="columnas columnas-juntas">
+    <article class="tarjeta">
+      <p class="etiqueta acento">Rol</p>
+      <h3>Director de proyectos</h3>
+      <p>Tito Vassallo dirige. Plantea el territorio, el problema y el nivel de exigencia.</p>
+    </article>
+    <article class="tarjeta">
+      <p class="etiqueta acento">Rol</p>
+      <h3>Colaboradores</h3>
+      <p>Los alumnos no son oyentes: son el equipo. Investigan, proponen y responden por su trabajo.</p>
+    </article>
+    <article class="tarjeta">
+      <p class="etiqueta acento">Entregable</p>
+      <h3>Proyecto viable y productivo</h3>
+      <p>Cada equipo presenta y defiende su proyecto ante el director. Si no es viable ni productivo, vuelve a la mesa.</p>
+    </article>
+  </div>
+</section>
+
+{{ $n := 3 }}
+{{ with site.GetPage "/proyectos" }}{{ with .Pages.ByWeight }}{{ $n = add $n 1 }}
+<section class="seccion borde-arriba" id="proyectos">
+  <div class="encabezado">
+    <p class="etiqueta">{{ printf "%02d" $n }} / Proyectos</p>
+    <h2>Proyectos</h2>
+    <p>Cada ficha responde lo mismo: qué problema mitiga y qué permite producir.</p>
+  </div>
+  <div class="columnas columnas-juntas">
+    {{ range . }}
+    <article class="idea proyecto">
+      <h3>{{ .Title }}</h3>
+      <p class="etiqueta">{{ .Params.lugar }}{{ with .Params.anio }} · {{ . }}{{ end }}</p>
+      {{ with .Params.problema }}<p><strong>Problema:</strong> {{ . }}</p>{{ end }}
+      {{ with .Params.productividad }}<p><strong>Productividad:</strong> {{ . }}</p>{{ end }}
+    </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}{{ end }}
+
+<section class="seccion tinte" id="bitacora">
+  <div class="encabezado">
+    {{ $n = add $n 1 }}<p class="etiqueta">{{ printf "%02d" $n }} / Bitácora</p>
+    <h2>Bitácora</h2>
+    <p>Artículos, presentaciones y avances del aula viva para compartir con la red.</p>
+  </div>
+  {{ $entradas := where site.RegularPages "Section" "bitacora" }}
+  {{ if $entradas }}
+  <div class="lista">
+    {{ range first 3 $entradas }}{{ partial "entrada-fila.html" . }}{{ end }}
+  </div>
+  {{ if gt (len $entradas) 3 }}<p><a class="boton" href="{{ "bitacora/" | relURL }}">Ver todas las entradas</a></p>{{ end }}
+  {{ else }}
+  <p class="lista vacia">Las primeras entradas están en preparación.</p>
+  {{ end }}
+</section>
+
+<section class="seccion sobre" id="contacto">
+  {{ if fileExists "static/img/tito.jpg" }}
+  <img class="retrato" src="{{ "img/tito.jpg" | relURL }}" alt="Retrato de Tito Vassallo" width="600" height="750">
+  {{ end }}
+  <div class="sobre-texto">
+    {{ $n = add $n 1 }}<p class="etiqueta">{{ printf "%02d" $n }} / Sobre Tito · Contacto</p>
+    <h2>Arquitecto, docente y director de proyectos</h2>
+    <div class="entrada">{{ .Content }}</div>
+    <dl class="ficha ficha-ancha">
+      {{ with site.Params.correo }}<div><dt>Correo</dt><dd><a href="mailto:{{ . }}">{{ . }}</a></dd></div>{{ end }}
+      {{ with site.Params.linkedin }}<div><dt>LinkedIn</dt><dd><a href="{{ . }}">{{ . }}</a></dd></div>{{ end }}
+      <div><dt>Para</dt><dd>Charlas, asesorías y colaboración en proyectos</dd></div>
+    </dl>
+  </div>
+</section>
+{{ end }}
