@@ -27,6 +27,24 @@ content:
       - name: resumen
         label: Resumen (una o dos frases)
         type: text
+      - name: entrevista
+        label: Entrevista realizada por (opcional)
+        type: string
+      - name: imagen
+        label: Imagen principal (opcional)
+        type: image
+      - name: imagen_alt
+        label: Descripción de la imagen para lectores de pantalla
+        type: string
+      - name: imagen_pie
+        label: Pie de imagen
+        type: string
+      - name: imagen_credito
+        label: Crédito de la imagen
+        type: string
+      - name: imagen_fuente
+        label: Enlace a la fuente de la imagen
+        type: string
       - name: draft
         label: Borrador (si está marcado, no se publica)
         type: boolean

@@ -2,6 +2,7 @@ baseURL = "https://titovassallo.github.io/"
 title = "Tito Vassallo"
 locale = "es"
 removePathAccents = true
+timeZone = "America/Lima"
 defaultContentLanguage = "es"
 disableKinds = ["taxonomy", "term"]
 
@@ -13,6 +14,8 @@ disableKinds = ["taxonomy", "term"]
   correo = "gvassalloc@unp.edu.pe"
   celular = "+51 969 642 321"
   linkedin = ""
+  # Imagen por defecto al compartir el sitio en redes (1200 x 630).
+  og = "img/og/sitio.png"
 
 [permalinks]
   [permalinks.page]
@@ -21,3 +24,7 @@ disableKinds = ["taxonomy", "term"]
 # El editor web puede guardar HTML dentro de las entradas; así se muestra tal cual.
 [markup.goldmark.renderer]
   unsafe = true
+
+# Permite marcar un párrafo con una clase, por ejemplo {.dato} en la línea siguiente.
+[markup.goldmark.parser.attribute]
+  block = true

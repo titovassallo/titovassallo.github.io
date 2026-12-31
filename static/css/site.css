@@ -131,3 +131,14 @@ h3 { font-size: 1.375rem; line-height: 1.2; }
   border-top: 1px solid var(--linea); padding-top: 28px; font-weight: 600;
 }
 .entre-entradas a { text-decoration: none; padding: 12px 0; }
+
+/* Entrada: firma, imagen, datos y nota final */
+.firma { text-transform: none; letter-spacing: 0.02em; }
+.figura { margin: 0; }
+.figura img { display: block; width: 100%; height: auto; }
+.figura figcaption { margin-top: 10px; font-size: 0.875rem; color: var(--suave); }
+.figura figcaption span { display: block; margin-top: 4px; font-family: var(--mono); font-size: 0.75rem; }
+.cuerpo .dato { background: var(--tinte); padding: 16px 20px; font-size: 0.9375rem; color: var(--tinta); }
+.cuerpo .dato strong { font-family: var(--mono); font-weight: 500; font-size: 0.8125rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--acento); }
+.cuerpo hr { border: 0; border-top: 1px solid var(--linea); margin: 2em 0 0; }
+.cuerpo .nota { font-size: 0.9375rem; color: var(--suave); }

@@ -3,6 +3,13 @@
   <p class="etiqueta acento">{{ .Params.tipo | default "Artículo" }} · {{ .Date | time.Format ":date_long" }} · {{ .ReadingTime }} min de lectura</p>
   <h1>{{ .Title }}</h1>
   {{ with .Params.resumen }}<p class="entrada">{{ . }}</p>{{ end }}
+  {{ with .Params.entrevista }}<p class="etiqueta firma">Texto: Tito Vassallo · Entrevista: {{ . }}</p>{{ end }}
+  {{ with .Params.imagen }}{{ $ruta := strings.TrimPrefix "/" . }}{{ if fileExists (printf "static/%s" $ruta) }}
+  <figure class="figura">
+    <img src="{{ $ruta | relURL }}" alt="{{ $.Params.imagen_alt }}">
+    <figcaption>{{ $.Params.imagen_pie }}{{ with $.Params.imagen_credito }}<span>Imagen: {{ with $.Params.imagen_fuente }}<a href="{{ . }}">{{ end }}{{ . }}{{ with $.Params.imagen_fuente }}</a>{{ end }}</span>{{ end }}</figcaption>
+  </figure>
+  {{ end }}{{ end }}
   <div class="cuerpo">
     {{ .Content }}
   </div>

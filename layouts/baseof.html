@@ -5,6 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ if .IsHome }}{{ site.Title }}: arquitectura productiva y gestión del riesgo{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
 <meta name="description" content="{{ with .Params.resumen }}{{ . }}{{ else }}{{ site.Params.descripcion }}{{ end }}">
+{{ $desc := site.Params.descripcion }}{{ with .Params.resumen }}{{ $desc = . }}{{ end }}
+{{ $titulo := .Title }}{{ if .IsHome }}{{ $titulo = printf "%s: %s" site.Title site.Params.lema }}{{ end }}
+{{ $og := site.Params.og }}{{ with .Params.og }}{{ $og = . }}{{ end }}
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:locale" content="es_PE">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:title" content="{{ $titulo }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{ with $og }}{{ $img := strings.TrimPrefix "/" . | absURL }}
+<meta property="og:image" content="{{ $img }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ $img }}">
+{{ end }}
+<meta name="twitter:title" content="{{ $titulo }}">
+<meta name="twitter:description" content="{{ $desc }}">
+{{ if .IsPage }}<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">
+<meta property="article:author" content="Tito Vassallo">{{ end }}
 <meta name="theme-color" content="#12303F">
 <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32.png" | relURL }}">
